@@ -27,13 +27,18 @@ window.CHIFFRES = {
 
 /* Vidéo : collez l'identifiant YouTube entre les guillemets.
    Exemple : pour youtube.com/watch?v=AbCdEf12345, écrivez "AbCdEf12345".
-   Vide = le site affiche « Vidéo en préparation ». */
+   Vide = le site utilise le fichier ci-dessous, ou affiche « Vidéo en préparation ». */
 window.VIDEO_YOUTUBE = "";
+
+/* En attendant YouTube : le film déposé avec le site.
+   Dès que VIDEO_YOUTUBE est rempli, YouTube prend la place. */
+window.VIDEO_FICHIER = "";
 
 /* Contact : tant qu'une ligne est vide, son bouton n'apparaît pas.
    WhatsApp : indicatif du pays puis numéro, chiffres seulement. */
 window.CONTACT = {
-  email: "",
-  whatsapp: "",
+  email: "infos@luckilycity.com",
+  telephone: "+221 78 485 56 99",
+  whatsapp: "221784855699",
   ville: ""
 };

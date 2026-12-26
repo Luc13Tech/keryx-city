@@ -1,6 +1,6 @@
 /* KERYX CITY H₂ : consultation hors connexion.
    La version augmente à chaque livraison. */
-const VERSION = 'keryx-city-v1';
+const VERSION = 'keryx-city-v2';
 const BASE = ['./', 'css/style.css', 'js/chiffres.js', 'js/site.js', 'js/animations.js',
   'polices/montserrat.woff2', 'images/logo-keryx.png', 'images/portieres-fermees.webp', 'images/transparence.webp'];
 
