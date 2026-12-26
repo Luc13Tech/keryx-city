@@ -1,6 +1,6 @@
 /* KERYX CITY H₂ : consultation hors connexion.
    La version augmente à chaque livraison. */
-const VERSION = 'keryx-city-v4';
+const VERSION = 'keryx-city-v5';
 const BASE = ['./', 'css/style.css', 'js/chiffres.js', 'js/site.js', 'js/application.js', 'js/animations.js', 'js/simulateur.js',
   'polices/tinos-400.woff2', 'polices/tinos-700.woff2', 'images/accueil.webp', 'images/accueil-telephone.webp',
   'images/usine-parc.webp', 'images/usine-soudage.webp', 'images/voiture-avant.webp', 'images/voiture-face.webp', 'images/icone-192.png',
