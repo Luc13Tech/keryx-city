@@ -1,6 +1,6 @@
 /* ============================================================
-   KERYX CITY H₂ : tous les chiffres modifiables du site
-   Changez une valeur ici, elle change partout sur le site.
+   KERYX CITY H₂ : tous les chiffres modifiables de l'application
+   Changez une valeur ici, elle change partout dans l'application.
    Gardez les guillemets quand il y en a, et la virgule en fin de ligne.
    ============================================================ */
 window.CHIFFRES = {
@@ -27,10 +27,10 @@ window.CHIFFRES = {
 
 /* Vidéo : collez l'identifiant YouTube entre les guillemets.
    Exemple : pour youtube.com/watch?v=AbCdEf12345, écrivez "AbCdEf12345".
-   Vide = le site utilise le fichier ci-dessous, ou affiche « Vidéo en préparation ». */
+   Vide = l'application utilise le fichier ci-dessous, ou affiche « Vidéo en préparation ». */
 window.VIDEO_YOUTUBE = "";
 
-/* En attendant YouTube : le film déposé avec le site.
+/* En attendant YouTube : le film déposé avec l'application.
    Dès que VIDEO_YOUTUBE est rempli, YouTube prend la place. */
 window.VIDEO_FICHIER = "";
 

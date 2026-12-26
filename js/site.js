@@ -1,4 +1,4 @@
-/* KERYX CITY H₂ : fonctionnement commun du site */
+/* KERYX CITY H₂ : chiffres, film et contact */
 {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -11,19 +11,6 @@
     const v = C[e.dataset.c];
     if (Number.isFinite(v)) e.textContent = nombre(v);
   });
-
-  /* Menu sur téléphone */
-  const menu = $('#menu'), bMenu = $('#ouvrir-menu');
-  if (menu && bMenu) {
-    const basculer = o => {
-      menu.classList.toggle('ouvert', o);
-      bMenu.setAttribute('aria-expanded', o);
-      bMenu.textContent = o ? 'Fermer' : 'Menu';
-    };
-    bMenu.addEventListener('click', () => basculer(!menu.classList.contains('ouvert')));
-    menu.addEventListener('click', e => e.target.closest('a') && basculer(false));
-    addEventListener('keydown', e => e.key === 'Escape' && basculer(false));
-  }
 
   /* Vidéo : rien n'est chargé avant le clic. YouTube d'abord, sinon le fichier du site. */
   const video = $('#lecteur');
@@ -50,6 +37,18 @@
       if (!youtube) { f.focus(); f.play().catch(() => {}); }
     });
     $('.etat-video', video).replaceChildren(b);
+    $('#film').hidden = false;
+
+    /* Le film est prêt : le second bouton de l'accueil y mène */
+    const lien = $('#bouton-film');
+    if (lien) {
+      lien.textContent = 'Voir le film';
+      lien.addEventListener('click', e => {
+        e.preventDefault();
+        $('#film').scrollIntoView();
+        b.click();
+      });
+    }
   }
 
   /* Contact */

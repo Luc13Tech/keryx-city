@@ -2,10 +2,14 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>KERYX CITY H₂</title>
 <meta name="description" content="CITY H₂ : la berline électrique à hydrogène portée par l'entreprise KERYX, siège au Sénégal. La voiture, la recharge, l'usine et le calendrier prévus, expliqués simplement.">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#050a30">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CITY H₂">
+<meta name="application-name" content="KERYX CITY H₂">
 <meta property="og:title" content="KERYX CITY H₂">
 <meta property="og:description" content="La berline électrique à hydrogène de l'entreprise KERYX et son usine, expliquées simplement.">
 <meta property="og:type" content="website">
@@ -13,40 +17,51 @@
 <link rel="icon" href="images/icone-192.png">
 <link rel="apple-touch-icon" href="images/icone-apple.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="preload" href="polices/montserrat.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <a class="passer" href="#contenu">Aller au contenu</a>
 
 <header>
-  <a class="marque" href="#contenu" aria-label="KERYX, accueil"><img src="images/logo-keryx.png" width="360" height="259" alt="">KERYX</a>
-  <button id="ouvrir-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
-  <nav id="menu" aria-label="Menu principal">
-    <a href="#essentiel">L'essentiel</a>
-    <a href="#technologie">La technologie</a>
-    <a href="#recharge">La recharge</a>
-    <a href="#usine">L'usine</a>
-    <a href="#calendrier">Le calendrier</a>
-    <a href="#risques">Les risques</a>
-    <a href="#contact">Contact</a>
+  <a class="marque" href="#accueil" aria-label="KERYX, accueil"><img src="images/logo-keryx.png" width="360" height="259" alt="">KERYX</a>
+  <nav class="menu" aria-label="Menu principal">
+    <a href="#accueil">Accueil</a>
+    <a href="#voiture">Voiture</a>
+    <a href="#technologie">Technologie</a>
+    <a href="#usine">Usine</a>
+    <a href="#projet">Projet</a>
   </nav>
+  <button class="bouton petit" id="installer" type="button">Installer l'application</button>
 </header>
 
-<main id="contenu">
+<main id="contenu" tabindex="-1">
 
-<section class="ouverture">
-  <div class="mots">
-    <h1>CITY&nbsp;H₂, la berline électrique prévue pour fabriquer son hydrogène à l'arrêt</h1>
-    <p>Quatre portes, 4 à 5 places. Il lui faut une prise et de l'eau, sans station à hydrogène. Un projet de l'entreprise KERYX, siège au Sénégal.</p>
+<!-- ================= ACCUEIL ================= -->
+<div class="ecran" id="e-accueil" data-titre="Accueil">
+<section class="hero">
+  <video id="fond" muted loop playsinline preload="auto" tabindex="-1" aria-hidden="true" disablepictureinpicture
+    data-ordinateur="video/accueil.mp4" data-telephone="video/accueil-telephone.mp4"></video>
+  <div class="hero-texte">
+    <h1>CITY&nbsp;H₂</h1>
+    <p class="hero-sous">La berline électrique à hydrogène de l'entreprise KERYX</p>
+    <p>Une prise et de l'eau, sans station à hydrogène. Quatre portes qui s'ouvrent vers le haut quand on appuie sur un bouton.</p>
+    <div class="actions"><a class="bouton" href="#voiture">Découvrir la voiture</a><a class="bouton clair" href="#technologie" id="bouton-film">Explorer la technologie</a></div>
+    <p class="note">Vues d'artiste. Aucun prototype n'est encore construit.</p>
   </div>
-  <div class="scene">
-    <video id="portieres" src="images/portieres.mp4" poster="images/portieres-fermees.webp" width="1112" height="500" muted playsinline preload="auto" aria-label="CITY H₂ vue de profil, portières qui s'ouvrent vers le haut"></video>
-    <div class="commande">
-      <button class="bouton" id="bouton-portieres" type="button"><span aria-live="polite">Ouvrir les portières</span></button>
-    </div>
+  <ul class="instruments">
+    <li><b><span data-c="autonomie">400</span>&nbsp;km</b>d'autonomie visée</li>
+    <li><b><span data-c="batterieKwh">40</span>&nbsp;kWh</b>de batterie envisagés</li>
+    <li><b>Eau + prise</b>pour faire l'hydrogène</li>
+    <li><b data-c="vehiculesParAn">1 000</b>véhicules par an visés</li>
+  </ul>
+  <button id="pause-fond" type="button">Pause</button>
+</section>
+
+<section class="bande" id="film" hidden>
+  <div class="video">
+    <div class="intro" style="margin:0"><h2>Le projet en vidéo</h2><p>Une présentation d'environ 8&nbsp;minutes montre la voiture, la recharge et l'usine.</p></div>
+    <div id="lecteur"><img src="images/voiture-avant.webp" width="1200" height="833" loading="lazy" alt="CITY H₂ vue de face"><div class="etat-video">Vidéo en préparation</div></div>
   </div>
-  <div class="legende"><p>La signature KERYX : un bouton, et les quatre portières s'ouvrent vers le haut. Image de présentation, aucun prototype n'est encore construit.</p></div>
 </section>
 
 <section class="bande" id="essentiel">
@@ -59,11 +74,51 @@
   </dl>
 </section>
 
-<section class="bande sombre" id="technologie">
-  <div class="intro"><h2>Comment ça marche</h2><p>Choisissez un moment et suivez l'énergie dans la voiture.</p></div>
-  <div id="schema" data-mode="branchee">
+<section class="bande sans-haut">
+  <div class="tuiles">
+    <a href="#voiture"><img src="images/portieres-fermees.webp" alt="" loading="lazy"><span><b>La voiture</b>Ouvrez les portières</span></a>
+    <a href="#technologie"><img src="images/transparence.webp" alt="" loading="lazy"><span><b>La technologie</b>Explorez les composants</span></a>
+    <a href="#usine"><img src="images/usine-soudage.webp" alt="" loading="lazy"><span><b>L'usine</b>De la première pièce à la livraison</span></a>
+    <a href="#projet"><img src="images/usine-parc.webp" alt="" loading="lazy"><span><b>Le projet</b>Calendrier, financement, risques</span></a>
+  </div>
+</section>
+
+</div>
+
+<!-- ================= VOITURE ================= -->
+<div class="ecran" id="e-voiture" data-titre="La voiture">
+<section class="ouverture">
+  <div class="mots">
+    <h1>Un bouton, et les portières s'ouvrent vers le haut</h1>
+    <p>C'est la signature KERYX : un seul point d'attache par portière, sans bras visible, pour une entrée libre.</p>
+  </div>
+  <div class="scene">
+    <video id="portieres" src="images/portieres.mp4" poster="images/portieres-fermees.webp" width="1112" height="500" muted playsinline preload="auto" aria-label="CITY H₂ vue de profil, portières qui s'ouvrent vers le haut"></video>
+    <div class="commande">
+      <button class="bouton" id="bouton-portieres" type="button"><span aria-live="polite">Ouvrir les portières</span></button>
+    </div>
+  </div>
+  <div class="legende"><p>Image de présentation, aucun prototype n'est encore construit.</p></div>
+</section>
+<section class="bande">
+  <dl class="essentiel">
+    <div><dt>Carrosserie</dt><dd><span class="grand">Berline 4 portes</span>4 à 5 places, sur une plateforme dédiée.</dd></div>
+    <div><dt>Autonomie</dt><dd><span class="grand"><span data-c="autonomie">400</span>&nbsp;km visés</span>Au total, batterie et hydrogène ensemble.<br><span class="etiquette">Objectif à démontrer</span></dd></div>
+    <div><dt>Batterie</dt><dd><span class="grand">Environ <span data-c="batterieKwh">40</span>&nbsp;kWh</span>Soit environ <span data-c="batterieKm">220</span>&nbsp;km pour les trajets de tous les jours.<br><span class="etiquette">Hypothèse de travail</span></dd></div>
+    <div><dt>Pour qui ?</dt><dd><span class="grand">Particuliers et flottes</span>Entreprises et administrations aussi, en Afrique puis à l'international.</dd></div>
+  </dl>
+</section>
+<section class="vue-avant"><img src="images/accueil-telephone.webp" width="720" height="1280" alt="CITY H₂ vue de face" loading="lazy"><div><h2>Une identité propre à l'entreprise KERYX</h2><p>Une silhouette élancée, une signature lumineuse reconnaissable et un habitacle numérique. Le dessin final suivra les études de sécurité et d'intégration.</p><a class="bouton" href="#technologie">Voir comment elle fonctionne</a></div></section>
+</div>
+
+<!-- ================= ÉNERGIE ================= -->
+<div class="ecran" id="e-technologie" data-titre="La technologie">
+<section class="bande" id="systeme">
+  <div class="intro"><h1>Sous la carrosserie</h1><p>Touchez un composant pour savoir à quoi il sert, puis suivez l'énergie selon le moment.</p></div>
+  <div id="schema" data-mode="pieces">
     <div class="onglets" role="tablist" aria-label="Moments d'utilisation">
-      <button role="tab" id="o1" type="button" data-mode="branchee" aria-controls="p1" aria-selected="true">À l'arrêt, branchée</button>
+      <button role="tab" id="o0" type="button" data-mode="pieces" aria-controls="p0" aria-selected="true">Les composants</button>
+      <button role="tab" id="o1" type="button" data-mode="branchee" aria-controls="p1" aria-selected="false">À l'arrêt, branchée</button>
       <button role="tab" id="o2" type="button" data-mode="route" aria-controls="p2" aria-selected="false">En roulant</button>
       <button role="tab" id="o3" type="button" data-mode="frein" aria-controls="p3" aria-selected="false">Au freinage</button>
     </div>
@@ -90,9 +145,25 @@
           <text x="860" y="450">Moteur</text><text x="560" y="300">Batterie</text>
         </g>
       </svg>
+      <button type="button" class="point" style="left:33.99%;top:61.39%" data-x="0.340" data-nom="Réservoirs d'hydrogène" data-role="Ils stockent l'hydrogène comprimé à bord." aria-label="Réservoirs d'hydrogène">1</button>
+      <button type="button" class="point" style="left:83.18%;top:51.09%" data-x="0.832" data-nom="Pile à combustible" data-role="Elle transforme l'hydrogène en électricité." aria-label="Pile à combustible">2</button>
+      <button type="button" class="point" style="left:53.96%;top:68.51%" data-x="0.540" data-nom="Batterie de traction" data-role="Elle alimente le moteur. Objectif : pleine en moins d'une heure sur borne rapide." aria-label="Batterie de traction">3</button>
+      <button type="button" class="point" style="left:80.04%;top:71.68%" data-x="0.800" data-nom="Moteur électrique" data-role="Il fait tourner les roues motrices." aria-label="Moteur électrique">4</button>
+      <button type="button" class="point" style="left:72.39%;top:46.73%" data-x="0.724" data-nom="Électronique de puissance" data-role="Elle distribue, convertit et contrôle l'énergie électrique." aria-label="Électronique de puissance">5</button>
+      <button type="button" class="point" style="left:91.91%;top:60.99%" data-x="0.919" data-nom="Refroidissement et auxiliaires" data-role="Ils gèrent les températures, l'air et l'eau." aria-label="Refroidissement et auxiliaires">6</button>
+      <button type="button" class="point" style="left:45.50%;top:24.75%" data-x="0.455" data-nom="Calculateur et capteurs" data-role="Ils détectent une fuite, déclenchent l'arrêt automatique et aident au diagnostic." aria-label="Calculateur et capteurs">7</button>
+      <button type="button" class="point" style="left:9.89%;top:48.71%" data-x="0.099" data-nom="Prise de recharge" data-role="Elle reçoit le câble à l'arrêt, ou le connecteur d'une borne rapide." aria-label="Prise de recharge">8</button>
+      <button type="button" class="point" style="left:16.64%;top:45.94%" data-x="0.166" data-nom="Électrolyseur et compresseur" data-role="Ils fabriquent l'hydrogène à bord, voiture à l'arrêt et branchée." aria-label="Électrolyseur et compresseur">9</button>
+      <button type="button" class="point" style="left:21.22%;top:67.72%" data-x="0.212" data-nom="Réservoir d'eau" data-role="Il contient l'eau traitée pour l'électrolyse." aria-label="Réservoir d'eau">10</button>
+      <button type="button" class="point" style="left:67.00%;top:81.39%" data-x="0.670" data-nom="Évacuation d'eau" data-role="La pile rejette de l'eau, produite par la réaction." aria-label="Évacuation d'eau">11</button>
     </div></div>
     <ul class="cles"><li><i style="background:var(--elec)"></i>Électricité</li><li><i style="background:var(--eau)"></i>Eau</li><li><i style="background:var(--h2)"></i>Hydrogène</li></ul>
-    <div class="explication" id="p1" role="tabpanel" aria-labelledby="o1"><p><strong>La voiture fait ses réserves.</strong> La batterie se recharge d'abord. Ensuite, l'électrolyseur sépare l'eau grâce à l'électricité de la prise. L'hydrogène obtenu est comprimé et stocké.</p></div>
+    <div class="explication fiche" id="p0" role="tabpanel" aria-labelledby="o0">
+      <button type="button" class="fleche" id="piece-avant" aria-label="Composant précédent">‹</button>
+      <div aria-live="polite"><h2 id="piece-nom">Réservoirs d'hydrogène</h2><p id="piece-role">Ils stockent l'hydrogène comprimé à bord.</p></div>
+      <button type="button" class="fleche" id="piece-apres" aria-label="Composant suivant">›</button>
+    </div>
+    <div class="explication" id="p1" role="tabpanel" aria-labelledby="o1" hidden><p><strong>La voiture fait ses réserves.</strong> La batterie se recharge d'abord. Ensuite, l'électrolyseur sépare l'eau grâce à l'électricité de la prise. L'hydrogène obtenu est comprimé et stocké.</p></div>
     <div class="explication" id="p2" role="tabpanel" aria-labelledby="o2" hidden><p><strong>La batterie alimente le moteur.</strong> Sur un long trajet, la pile à combustible transforme l'hydrogène en électricité et rejette de l'eau.</p></div>
     <div class="explication" id="p3" role="tabpanel" aria-labelledby="o3" hidden><p><strong>Une partie de l'énergie revient.</strong> Quand la voiture freine, le moteur renvoie de l'électricité vers la batterie.</p></div>
   </div>
@@ -100,7 +171,43 @@
   <p class="note" style="margin-top:20px">Schéma de principe : l'emplacement des composants est indicatif.</p>
 </section>
 
-<section class="bande" id="recharge">
+<section class="bande releve" id="pile">
+  <div class="cote">
+    <div class="intro"><h2>La pile à combustible, vue de l'intérieur</h2>
+      <p>L'hydrogène entre d'un côté, l'oxygène de l'air entre de l'autre. La membrane ne laisse passer que les protons.</p>
+      <p>Les électrons, eux, doivent faire le tour&nbsp;: ce courant alimente le moteur. Au bout, il ne reste que de l'eau et de la chaleur.</p>
+      <p class="formule">2&nbsp;H₂ + O₂ → 2&nbsp;H₂O + électricité + chaleur</p></div>
+    <svg class="cellule" viewBox="0 0 560 420" role="img" aria-label="Schéma animé : l'hydrogène se sépare en protons, qui traversent la membrane, et en électrons, qui passent par le moteur. Avec l'oxygène, ils forment de l'eau.">
+      <rect class="elec-a" x="165" y="130" width="70" height="230" rx="8"/><rect class="memb" x="241" y="130" width="78" height="230" rx="8"/><rect class="elec-b" x="325" y="130" width="70" height="230" rx="8"/>
+      <path class="fil" d="M200 130V58H360V130"/>
+      <circle class="mot" cx="280" cy="58" r="34"/><path class="helice" d="M280 38V78M260 58H300"/>
+      <g class="grain-e"><circle r="6"/><circle r="6"/><circle r="6"/><circle r="6"/></g>
+      <g class="grain-h"><circle r="8" cy="180"/><circle r="8" cy="245"/><circle r="8" cy="310"/></g>
+      <g class="grain-o"><circle r="9" cy="185"/><circle r="9" cy="250"/></g>
+      <g class="grain-p"><circle r="7" cy="190"/><circle r="7" cy="245"/><circle r="7" cy="300"/></g>
+      <g class="grain-w"><circle r="9" cy="322"/><circle r="9" cy="322"/></g>
+      <text x="20" y="112">Hydrogène</text><text x="540" y="112" text-anchor="end">Oxygène de l'air</text><text x="540" y="360" text-anchor="end">Eau</text>
+      <text x="280" y="16" text-anchor="middle">Moteur</text><text x="280" y="392" text-anchor="middle">Membrane</text><text x="280" y="414" text-anchor="middle" class="petit-t">les protons (H⁺) traversent</text>
+    </svg>
+  </div>
+</section>
+
+<section class="bande" id="simulateur">
+  <div class="intro"><h2>Simulez votre trajet</h2><p>Déplacez le curseur : la voiture utilise d'abord la batterie, puis l'hydrogène.</p></div>
+  <div class="cockpit">
+    <div class="cadran"><svg viewBox="0 0 200 170" aria-hidden="true"><path class="fond" d="M36 150A84 84 0 1 1 164 150" pathLength="100"/><path class="aig bat" id="arc-bat" d="M36 150A84 84 0 1 1 164 150" pathLength="100"/></svg><p><b id="s-bat"></b>de batterie restante</p></div>
+    <div class="trajet"><output id="s-km" for="s-curseur"></output><label for="s-curseur">Distance du trajet</label><input id="s-curseur" type="range" min="10" max="400" step="10" value="40"><div class="raccourcis"><button type="button" data-km="40">40&nbsp;km</button><button type="button" data-km="220">220&nbsp;km</button><button type="button" data-km="400">400&nbsp;km</button></div></div>
+    <div class="cadran"><svg viewBox="0 0 200 170" aria-hidden="true"><path class="fond" d="M36 150A84 84 0 1 1 164 150" pathLength="100"/><path class="aig hyd" id="arc-hyd" d="M36 150A84 84 0 1 1 164 150" pathLength="100"/></svg><p><b id="s-hyd"></b>d'hydrogène utilisé</p></div>
+  </div>
+  <dl class="resultats" aria-live="polite">
+    <div><dt>À reprendre sur la prise</dt><dd id="s-kwh"></dd></div>
+    <div><dt>Sur une prise de maison, 3&nbsp;kW</dt><dd id="s-3"></dd></div>
+    <div><dt>Sur une prise ou borne de 7&nbsp;kW</dt><dd id="s-7"></dd></div>
+  </dl>
+  <p class="note">Estimation à partir des hypothèses de travail du projet, sans les pertes de compression et de charge. Résultats à démontrer par les essais.</p>
+</section>
+
+<section class="bande releve" id="recharge">
   <div class="intro"><h2>Vite pour la batterie, longtemps pour l'hydrogène</h2><p>La batterie sert aux trajets de tous les jours. L'hydrogène se fabrique pendant les longs stationnements, pour aller plus loin.</p></div>
   <div class="deux">
     <div>
@@ -124,13 +231,27 @@
   </div>
   <p style="margin-top:28px">Avec la batterie pleine, il faudrait environ <strong><span data-c="hydrogeneComplementKg">1,6</span>&nbsp;kg d'hydrogène</strong> pour atteindre les <span data-c="autonomie">400</span>&nbsp;km visés au total. <span class="etiquette">Hypothèses de travail</span></p>
   <div class="station">
-    <div><h3>La station domestique KERYX</h3><span class="etiquette" style="background:#fff">Vendue en option</span></div>
+    <div><h3>La station domestique KERYX</h3><span class="etiquette">Vendue en option</span></div>
     <p>Prévue pour la maison, elle se remplit doucement sur une prise, puis recharge la voiture en moins d'1&nbsp;h (objectif). Sa batterie d'environ <span data-c="stationKwh">48</span>&nbsp;kWh tiendra sur moins de <span data-c="stationM2">5</span>&nbsp;m², sur roulettes.</p>
   </div>
 </section>
+<section class="bande" id="securite">
+  <div class="intro"><h2>La sécurité, dès la première architecture</h2><p>L'hydrogène est un gaz inflammable. Voici les protections prévues.</p></div>
+  <ul class="protections">
+    <li><b>Détection de fuite</b>Avec une ventilation adaptée aux zones de stockage.</li>
+    <li><b>Arrêt automatique</b>Des vannes isolent l'hydrogène en cas d'anomalie ou de collision.</li>
+    <li><b>Réservoirs certifiés</b>Protégés contre les chocs et l'abrasion.</li>
+    <li><b>Haute tension isolée</b>Avec une surveillance électrique.</li>
+    <li><b>Câble protégé</b>Coupure et limitation du courant sur le câble et les embouts.</li>
+    <li><b>Températures suivies</b>Gestion de la chaleur, de l'eau et des rejets de la pile.</li>
+  </ul>
+</section>
+</div>
 
-<section class="bande sombre" id="usine">
-  <div class="intro"><h2>Une usine prévue au Sénégal</h2><p>L'entreprise KERYX y assemblera les véhicules et fabriquera progressivement la carrosserie, le châssis, l'habitacle, l'éclairage, les faisceaux et le numérique. Les pièces spécialisées viendront de fournisseurs.</p></div>
+<!-- ================= USINE ================= -->
+<div class="ecran" id="e-usine" data-titre="L'usine">
+<section class="bande">
+  <div class="intro"><h1>Une usine prévue au Sénégal</h1><p>L'entreprise KERYX y assemblera les véhicules et fabriquera progressivement la carrosserie, le châssis, l'habitacle, l'éclairage, les faisceaux et le numérique. Les pièces spécialisées viendront de fournisseurs.</p></div>
   <div class="photos">
     <img src="images/usine-parc.webp" width="1600" height="900" loading="lazy" alt="Vue d'artiste du futur parc à étages : des voitures CITY H₂ de plusieurs couleurs rangées sur plusieurs niveaux">
     <img src="images/usine-soudage.webp" width="1400" height="788" loading="lazy" alt="Vue d'artiste de la future usine : des robots assemblent la structure d'une voiture">
@@ -143,9 +264,37 @@
   </ul>
   <p>L'entreprise KERYX est en discussion avec un fabricant de voitures pour les batteries et d'autres pièces. Aucun accord n'est signé à ce jour.</p>
 </section>
+<section class="bande">
+  <div class="intro"><h2>De la première pièce à la livraison</h2><p>Huit étapes prévues.</p></div>
+  <ol class="etapes">
+    <li><b>Réception</b>Contrôle et traçabilité des pièces</li>
+    <li><b>Structure</b>Assemblage acier et aluminium</li>
+    <li><b>Peinture</b>Protection contre la corrosion, puis finition</li>
+    <li><b>Préassemblage</b>9 cellules qui préparent 9 ensembles</li>
+    <li><b>Ligne finale</b>9 postes pour réunir la voiture</li>
+    <li><b>Essais</b>Contrôle et libération du véhicule</li>
+    <li><b>Livraison</b>Parc à étages et dossier du véhicule</li>
+    <li><b>Après-vente</b>Pièces et formation</li>
+  </ol>
+</section>
+<section class="bande releve" id="kii">
+  <div class="intro"><h2>KII, le cerveau numérique de l'usine</h2><p>KERYX Industrial Intelligence est prévu pour piloter l'usine. Chaque voiture aura son dossier numérique, de la caisse aux essais.</p></div>
+  <ul class="modules">
+    <li><b>ERP</b>Achats, stocks, finances</li>
+    <li><b>MES</b>Ordres, postes, cadence</li>
+    <li><b>Qualité</b>Contrôles, lots, libérations</li>
+    <li><b>Maintenance</b>Alarmes et pièces</li>
+    <li><b>Analytics</b>Cadence, énergie, rebuts</li>
+    <li><b>IA</b>Recommandations soumises à validation</li>
+    <li><b>Jumeau numérique</b>Flux, capacité, scénarios</li>
+  </ul>
+</section>
+</div>
 
+<!-- ================= PROJET ================= -->
+<div class="ecran" id="e-projet" data-titre="Le projet">
 <section class="bande" id="calendrier">
-  <div class="intro"><h2>Cinq phases, une décision à chaque étape</h2><p>Une phase est financée seulement après la validation de la précédente.</p></div>
+  <div class="intro"><h1>Cinq phases, une décision à chaque étape</h1><p>Une phase est financée seulement après la validation de la précédente.</p></div>
   <p class="ici">Aujourd'hui : présentation et cadrage, avant la phase 1</p>
   <ol class="phases">
     <li><h3>1. Faisabilité<small>90 jours</small></h3><div class="piste"><i style="width:5%"></i></div></li>
@@ -158,7 +307,7 @@
   <p class="tranches"><strong>Investissement :</strong> par tranches, une par phase. Aucun montant n'est arrêté, ils seront établis à partir des devis des fournisseurs. <span class="etiquette">Montants à définir</span></p>
 </section>
 
-<section class="bande" id="risques" style="background:var(--clair)">
+<section class="bande releve" id="risques">
   <div class="intro"><h2>Ce qu'il reste à prouver</h2><p>Trois risques importants, et la réponse prévue pour chacun.</p></div>
   <ul class="preuves">
     <li><h3>Un électrolyseur lourd ou coûteux</h3><p>Il peut réduire l'habitabilité et l'autonomie, ou augmenter le prix.</p><p><strong>Réponse :</strong> des essais au banc avant le prototype complet.</p></li>
@@ -167,14 +316,7 @@
   </ul>
 </section>
 
-<section class="bande">
-  <div class="video">
-    <div class="intro" style="margin:0"><h2>Le projet en vidéo</h2><p>Une présentation d'environ 8&nbsp;minutes montrera la voiture, la recharge et l'usine.</p></div>
-    <div id="lecteur"><img src="images/voiture-avant.webp" width="1200" height="833" loading="lazy" alt="CITY H₂ vue de face"><div class="etat-video">Vidéo en préparation</div></div>
-  </div>
-</section>
-
-<section class="bande sombre" id="contact">
+<section class="bande" id="contact">
   <div class="contact">
     <div>
       <h2>Participer au projet</h2>
@@ -188,15 +330,31 @@
     </div>
   </div>
 </section>
+</div>
 </main>
 
 <footer>
-  <a class="marque" href="#contenu" aria-label="KERYX, haut de page"><img src="images/logo-keryx.png" width="360" height="259" alt="">KERYX</a>
-  <p>Site de présentation du projet CITY&nbsp;H₂. Les chiffres sont des objectifs ou des hypothèses de travail. Ce site n'est ni une homologation ni un engagement contractuel.</p>
+  <p>Application de présentation du projet CITY&nbsp;H₂, porté par l'entreprise KERYX. Les chiffres sont des objectifs ou des hypothèses de travail. Elle n'est ni une homologation ni un engagement contractuel.</p>
 </footer>
+
+<nav class="onglets-bas" aria-label="Écrans">
+    <a href="#accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Accueil</a>
+    <a href="#voiture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16v-3l2-1 2-5h9l3 5 2 1v3h-2M9 16h6M5 16H3M6 12h12"/><circle cx="7" cy="16.5" r="2"/><circle cx="17" cy="16.5" r="2"/></svg>Voiture</a>
+    <a href="#technologie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg>Technologie</a>
+    <a href="#usine"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V9l6 4V9l6 4V4h5v16zM8 17h2M14 17h2"/></svg>Usine</a>
+    <a href="#projet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V4M5 5h13l-3 4 3 4H5"/></svg>Projet</a>
+</nav>
+
+<dialog id="aide-installation" aria-labelledby="titre-aide">
+  <h2 id="titre-aide">Installer l'application</h2>
+  <p id="texte-aide"></p>
+  <form method="dialog"><button class="bouton">Compris</button></form>
+</dialog>
 
 <script src="js/chiffres.js"></script>
 <script src="js/site.js"></script>
+<script src="js/application.js"></script>
 <script src="js/animations.js"></script>
+<script src="js/simulateur.js"></script>
 </body>
 </html>

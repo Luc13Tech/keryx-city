@@ -1,14 +1,22 @@
 {
+  "id": "keryx-city-h2",
   "name": "KERYX CITY H₂",
   "short_name": "CITY H₂",
   "description": "La berline électrique à hydrogène de l'entreprise KERYX et son usine.",
   "lang": "fr",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#ffffff",
+  "background_color": "#050a30",
+  "theme_color": "#050a30",
   "icons": [
     { "src": "images/icone-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "images/icone-512.png", "sizes": "512x512", "type": "image/png" }
+    { "src": "images/icone-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "images/icone-masque-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "La voiture", "url": "./#voiture" },
+    { "name": "L'énergie", "url": "./#energie" },
+    { "name": "Le projet", "url": "./#projet" }
   ]
 }

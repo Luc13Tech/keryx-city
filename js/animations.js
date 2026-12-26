@@ -29,7 +29,7 @@
     v.addEventListener('error', echec);
   }
 
-  /* ---------- Schéma : branchée, en route, au freinage ---------- */
+  /* ---------- Schéma : composants, branchée, en route, au freinage ---------- */
   const s = document.querySelector('#schema');
   if (s) {
     const onglets = [...s.querySelectorAll('[role=tab]')];
@@ -51,5 +51,21 @@
       });
     });
     choisir(onglets[0]);
+
+    /* Composants : un point touché, ou les flèches */
+    const points = [...s.querySelectorAll('.point')], plan = s.querySelector('.plan');
+    let rang = 0;
+    const piece = i => {
+      rang = (i + points.length) % points.length;
+      const p = points[rang];
+      points.forEach(x => x.setAttribute('aria-pressed', x === p));
+      plan.style.setProperty('--x', p.dataset.x);
+      document.querySelector('#piece-nom').textContent = p.dataset.nom;
+      document.querySelector('#piece-role').textContent = p.dataset.role;
+    };
+    points.forEach((p, i) => p.addEventListener('click', () => piece(i)));
+    document.querySelector('#piece-avant').addEventListener('click', () => piece(rang - 1));
+    document.querySelector('#piece-apres').addEventListener('click', () => piece(rang + 1));
+    piece(0);
   }
 }
