@@ -76,7 +76,7 @@ main{outline:0}
 /* Voiture, de face */
 .vue-avant{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(28px,5vw,72px);background:var(--nuit);color:#c6d0f5;padding-inline:max(20px,calc((100% - 1200px)/2))}
 .vue-avant h2{color:#fff}.vue-avant p{margin:16px 0 26px}
-.vue-avant img{width:100%;aspect-ratio:1/.9;object-fit:cover;object-position:50% 9%}
+.vue-avant img{width:100%;aspect-ratio:1/.9;object-fit:cover;object-position:50% 40%}
 
 /* Étapes de l'usine */
 .etapes{counter-reset:e;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:32px 28px}
