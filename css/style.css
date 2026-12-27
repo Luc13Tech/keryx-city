@@ -93,7 +93,7 @@ dialog h2{font-size:30px}dialog p{margin:14px 0 22px}
 .ouverture h1{color:#fff}
 .ouverture .mots{display:grid;grid-template-columns:2.1fr 1fr;gap:20px 48px;align-items:end;padding:clamp(30px,4vw,52px) max(20px,calc((100% - 1200px)/2)) 0}
 .scene{position:relative;max-width:1360px;margin-inline:auto;overflow:hidden}
-.scene video{width:100%;aspect-ratio:1112/500;object-fit:cover}
+.scene video{width:100%;aspect-ratio:1600/768;object-fit:cover}
 .scene::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(#111217,transparent 14%),linear-gradient(90deg,#111217,transparent 7%,transparent 93%,#111217)}
 .commande{position:absolute;z-index:2;left:0;right:0;bottom:clamp(14px,2.4vw,30px);display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
 .commande .bouton{min-width:250px;box-shadow:0 8px 30px #0007}
@@ -287,6 +287,6 @@ footer{border-top:1px solid var(--trait);padding:36px max(20px,calc((100% - 1200
 @media(max-width:480px){.petit{font-size:16px;padding:8px 14px}.essentiel{grid-template-columns:1fr;gap:28px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.plan path,.cellule *{animation:none}.grain-e circle:nth-child(1){offset-distance:20%}.grain-e circle:nth-child(3){offset-distance:80%}.plan,.plan g,.tuiles img{transition:none}.pret .ecran.actif{animation:none}}
 /* Grand écran : la voiture et son bouton tiennent dans la première vue */
-@media(min-width:941px){.scene{max-width:clamp(720px,calc((100svh - 300px)*2.224),1360px)}}
+@media(min-width:941px){.scene{max-width:clamp(720px,calc((100svh - 300px)*2.083),1360px)}}
 /* Très petits téléphones */
 @media(max-width:374px){.marque{font-size:18px;gap:8px}.petit{font-size:15px;padding:6px 12px;max-width:122px}header{gap:10px}.onglets button{font-size:16px}.resultats dd{white-space:normal}.raccourcis button{padding:0 12px}.durees b,.durees span{white-space:normal}.cockpit{padding-inline:12px}.deux h3{font-size:21px}}
