@@ -40,7 +40,7 @@
 <div class="ecran" id="e-accueil" data-titre="Accueil">
 <section class="hero">
   <video id="fond" muted loop playsinline preload="auto" tabindex="-1" aria-hidden="true" disablepictureinpicture
-    data-ordinateur="video/accueil.mp4?v=6" data-telephone="video/accueil-telephone.mp4?v=6"></video>
+    data-ordinateur="video/accueil.mp4?v=7" data-telephone="video/accueil-telephone.mp4?v=7"></video>
   <div class="hero-texte">
     <h1>CITY&nbsp;H₂</h1>
     <p class="hero-sous">La berline électrique à hydrogène de l'entreprise KERYX</p>
@@ -64,7 +64,7 @@
   </div>
 </section>
 
-<section class="bande" id="essentiel">
+<section class="bande" id="essentiel"><div class="resume">
   <div class="intro"><h2>Le projet en une minute</h2></div>
   <dl class="essentiel">
     <div><dt>Qu'est-ce que c'est ?</dt><dd><span class="grand">Une berline électrique à hydrogène</span>Pour les particuliers, les entreprises, les administrations et les flottes, en Afrique puis à l'international.</dd></div>
@@ -72,7 +72,7 @@
     <div><dt>Où en est le projet ?</dt><dd><span class="grand">Présentation et cadrage</span>Aucun prototype n'est encore construit. La première étape est une étude de faisabilité de 90&nbsp;jours.</dd></div>
     <div><dt>Qu'est-ce qui est prévu ?</dt><dd><span class="grand">Une usine au Sénégal</span><span data-c="vehiculesParAn">1 000</span>&nbsp;véhicules par an. La région n'est pas encore choisie.<br><span class="etiquette">Capacité visée</span></dd></div>
   </dl>
-</section>
+</div></section>
 
 <section class="bande sans-haut">
   <div class="tuiles">
@@ -93,7 +93,7 @@
     <p>C'est la signature KERYX : un seul point d'attache par portière, sans bras visible, pour une entrée libre.</p>
   </div>
   <div class="scene">
-    <video id="portieres" src="images/portieres.mp4?v=6" poster="images/portieres-fermees.webp" width="1600" height="768" muted playsinline preload="auto" aria-label="CITY H₂ vue de profil, portières qui s'ouvrent vers le haut"></video>
+    <video id="portieres" src="images/portieres.mp4?v=7" poster="images/portieres-fermees.webp" width="1600" height="768" muted playsinline preload="none" aria-label="CITY H₂ vue de profil, portières qui s'ouvrent vers le haut"></video>
     <div class="commande">
       <button class="bouton" id="bouton-portieres" type="button"><span aria-live="polite">Ouvrir les portières</span></button>
     </div>
@@ -113,6 +113,13 @@
 
 <!-- ================= ÉNERGIE ================= -->
 <div class="ecran" id="e-technologie" data-titre="La technologie">
+<nav class="sous-menu" aria-label="Parties de l'écran Technologie">
+  <a href="#systeme">Composants</a>
+  <a href="#pile">Pile à combustible</a>
+  <a href="#simulateur">Simulateur</a>
+  <a href="#recharge">Recharge</a>
+  <a href="#securite">Sécurité</a>
+</nav>
 <section class="bande" id="systeme">
   <div class="intro"><h1>Sous la carrosserie</h1><p>Touchez un composant pour savoir à quoi il sert, puis suivez l'énergie selon le moment.</p></div>
   <div id="schema" data-mode="pieces">
@@ -250,19 +257,20 @@
 
 <!-- ================= USINE ================= -->
 <div class="ecran" id="e-usine" data-titre="L'usine">
+<section class="panorama">
+  <img src="images/usine-parc.webp" width="1600" height="900" alt="Vue d'artiste du futur parc à étages : des voitures CITY H₂ de plusieurs couleurs rangées sur plusieurs niveaux">
+  <div><h1>Une usine prévue au Sénégal</h1><p>L'entreprise KERYX y assemblera les véhicules et fabriquera progressivement la carrosserie, le châssis, l'habitacle, l'éclairage, les faisceaux et le numérique. Les pièces spécialisées viendront de fournisseurs.</p></div>
+</section>
 <section class="bande">
-  <div class="intro"><h1>Une usine prévue au Sénégal</h1><p>L'entreprise KERYX y assemblera les véhicules et fabriquera progressivement la carrosserie, le châssis, l'habitacle, l'éclairage, les faisceaux et le numérique. Les pièces spécialisées viendront de fournisseurs.</p></div>
-  <div class="photos">
-    <img src="images/usine-parc.webp" width="1600" height="900" loading="lazy" alt="Vue d'artiste du futur parc à étages : des voitures CITY H₂ de plusieurs couleurs rangées sur plusieurs niveaux">
-    <img src="images/usine-soudage.webp" width="1400" height="788" loading="lazy" alt="Vue d'artiste de la future usine : des robots assemblent la structure d'une voiture">
-  </div>
-  <p class="note" style="margin-top:12px">Vues d'artiste de la future usine et de son parc.</p>
-  <ul class="compteurs">
+  <div class="atelier">
+    <div><img src="images/usine-soudage.webp" width="1400" height="788" loading="lazy" alt="Vue d'artiste de la future usine : des robots assemblent la structure d'une voiture"><p class="note">Vues d'artiste de la future usine et de son parc.</p></div>
+    <ul class="compteurs">
     <li><b data-c="vehiculesParAn">1 000</b>véhicules par an, capacité visée</li>
     <li><b data-c="vehiculesParJour">4</b>véhicules par jour de production</li>
     <li><b data-c="placesParc">200</b>places visées dans le parc à étages</li>
   </ul>
-  <p>L'entreprise KERYX est en discussion avec un fabricant de voitures pour les batteries et d'autres pièces. Aucun accord n'est signé à ce jour.</p>
+  </div>
+  <p style="margin-top:32px">L'entreprise KERYX est en discussion avec un fabricant de voitures pour les batteries et d'autres pièces. Aucun accord n'est signé à ce jour.</p>
 </section>
 <section class="bande">
   <div class="intro"><h2>De la première pièce à la livraison</h2><p>Huit étapes prévues.</p></div>
